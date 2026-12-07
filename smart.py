@@ -114,6 +114,67 @@ def crearBD():
     conexion.commit()
     conexion.close()
 
+# REORDENAR LOS ID DE LAS NOTAS
+
+
+def reordenar_notas():
+
+    conexion = sqlite3.connect("notas.db")
+    cursor = conexion.cursor()
+
+    # Obtener todas las notas ordenadas por ID
+    cursor.execute("""
+        SELECT id FROM notas
+        ORDER BY id ASC
+    """)
+
+    notas = cursor.fetchall()
+
+    # Desactivar temporalmente las claves foráneas
+    cursor.execute("PRAGMA foreign_keys = OFF")
+
+    # Crear una tabla temporal
+    cursor.execute("""
+        CREATE TEMP TABLE notas_temporal (
+            nuevo_id INTEGER,
+            id_anterior INTEGER
+        )
+    """)
+
+    for nuevo_id, nota in enumerate(notas, start=1):
+
+        cursor.execute("""
+            INSERT INTO notas_temporal
+            VALUES (?, ?)
+        """, (nuevo_id, nota[0]))
+
+    # Actualizar los identificadores
+    cursor.execute("""
+        UPDATE notas
+        SET id = (
+            SELECT nuevo_id
+            FROM notas_temporal
+            WHERE id_anterior = notas.id
+        )
+    """)
+
+    # Reiniciar el contador AUTOINCREMENT
+    cursor.execute("""
+        DELETE FROM sqlite_sequence
+        WHERE name = 'notas'
+    """)
+
+    cursor.execute("""
+        INSERT INTO sqlite_sequence (name, seq)
+        SELECT 'notas', COALESCE(MAX(id), 0)
+        FROM notas
+    """)
+
+    cursor.execute("DROP TABLE notas_temporal")
+
+    conexion.commit()
+    conexion.close()
+
 
 # =====================================
 # MENU PRINCIPAL
