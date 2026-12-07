@@ -9,9 +9,8 @@ app = Flask(__name__)
 app.secret_key = "smartcody"
 
 
-# =====================================
+
 # CONFIGURAR FLASK-LOGIN
-# =====================================
 
 login_manager = LoginManager()
 login_manager.init_app(app)
@@ -19,9 +18,7 @@ login_manager.init_app(app)
 login_manager.login_view = "login"
 
 
-# =====================================
 # CLASE DE USUARIO
-# =====================================
 
 class Usuario(UserMixin):
 
@@ -65,9 +62,8 @@ def cargar_usuario(user_id):
     return None
 
 
-# =====================================
+
 # CREAR BASES DE DATOS
-# =====================================
 
 def crearBD():
 
@@ -114,19 +110,14 @@ def crearBD():
     conexion.commit()
     conexion.close()
 
-# =====================================
 # MENU PRINCIPAL
-# =====================================
-
 @app.route("/")
 def inicio():
 
     return render_template("Menu.html")
 
 
-# =====================================
 # REGISTRO DE USUARIOS
-# =====================================
 
 @app.route("/Sesion")
 def Sesion():
@@ -189,9 +180,8 @@ def guardar_datos():
     return redirect(url_for("login"))
 
 
-# =====================================
+
 # INICIO DE SESION
-# =====================================
 
 @app.route("/login", methods=["GET", "POST"])
 def login():
@@ -268,9 +258,8 @@ def login():
     return render_template("login.html")
 
 
-# =====================================
+
 # PERFIL DEL USUARIO
-# =====================================
 
 @app.route("/perfil")
 @login_required
@@ -282,9 +271,8 @@ def perfil():
     return render_template("perfil.html")
 
 
-# =====================================
+
 # CERRAR SESION
-# =====================================
 
 @app.route("/cerrar_sesion")
 @login_required
@@ -297,9 +285,7 @@ def cerrar_sesion():
     return redirect(url_for("login"))
 
 
-# =====================================
 # DEPORTIVO
-# =====================================
 
 @app.route("/Deportivo")
 def Deportivo():
@@ -307,9 +293,7 @@ def Deportivo():
     return render_template("deportivo.html")
 
 
-# =====================================
 # DIETAS
-# =====================================
 
 @app.route("/Dietas")
 def Dietas():
@@ -317,19 +301,15 @@ def Dietas():
     return render_template("dietas.html")
 
 
-# =====================================
+
 # ANTIDROGAS
-# =====================================
 
 @app.route("/antiD")
 def antiD():
 
     return render_template("antiD.html")
 
-
-# =====================================
 # BLOG DE NOTAS
-# =====================================
 
 @app.route("/Blog")
 @login_required
@@ -372,10 +352,7 @@ def agregar_nota():
 
 
 
-
-# =====================================
 # ELIMINAR NOTAS
-# =====================================
 
 @app.route("/eliminar_nota/<int:id>", methods=["POST"])
 @login_required
