@@ -1,0 +1,599 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>vive+ - SmartCody</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(
+                rgb(49, 48, 48),
+                rgb(43, 139, 248)
+            );
+            font-family: fantasy;
+            margin: 0;
+            min-height: 100vh;
+            color: aliceblue;
+        }
+
+        /* =================================
+           BARRA SUPERIOR SMARTCODY
+        ================================= */
+
+        .barra-menu {
+            width: 100%;
+            background: rgb(10, 104, 138);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 0;
+            box-shadow: 0 4px 8px black;
+            flex-wrap: wrap;
+        }
+
+        .opcion {
+            color: aliceblue;
+            background: rgb(10, 104, 138);
+            border-radius: 10px;
+            padding: 15px 20px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .opcion:hover {
+            background-color: rgb(43, 139, 248);
+            transform: translateY(-7px);
+            border-color: aqua;
+        }
+
+        .opcion h2 {
+            color: aliceblue;
+        }
+
+        .opcion p {
+            color: aliceblue;
+            font-size: 10px;
+        }
+
+        /* =================================
+           TITULOS Y DEGRADADO
+        ================================= */
+
+        h1 {
+            font-family: fantasy;
+            color: rgb(102, 164, 227);
+            font-size: 50px;
+            text-align: center;
+        }
+
+        .degradado {
+            background: linear-gradient(
+                90deg,
+                rgb(19, 58, 97),
+                aqua
+            );
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        header {
+            text-align: center;
+            padding: 20px;
+        }
+
+        header h2 {
+            color: aliceblue;
+            font-size: 25px;
+        }
+
+        header p {
+            font-size: 18px;
+        }
+
+        /* =================================
+           MENU INTERNO NUTRISPORT
+        ================================= */
+
+        .menu-secciones {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 15px;
+        }
+
+        .menu-secciones a {
+            color: aliceblue;
+            background: rgb(10, 104, 138);
+            border-radius: 10px;
+            padding: 12px 18px;
+            text-decoration: none;
+            transition: 0.3s;
+            box-shadow: 2px 2px 5px black;
+        }
+
+        .menu-secciones a:hover {
+            background: rgb(43, 139, 248);
+            transform: translateY(-5px);
+        }
+
+        /* =================================
+           SECCIONES
+        ================================= */
+
+        section {
+            background: rgba(255, 255, 255, 0.95);
+            color: rgb(38, 50, 56);
+            padding: 25px;
+            margin: 25px auto;
+            width: 90%;
+            max-width: 1200px;
+            border-radius: 15px;
+            box-shadow: 3px 3px 10px black;
+            scroll-margin-top: 20px;
+        }
+
+        section h2 {
+            color: rgb(10, 104, 138);
+            text-align: center;
+            font-size: 28px;
+            text-shadow: 1px 1px 2px #cccccc;
+        }
+
+        section p {
+            font-size: 17px;
+            line-height: 1.6;
+        }
+
+        /* =================================
+           TARJETAS DE DEPORTES
+        ================================= */
+
+        .deportes {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit,
+                minmax(220px, 1fr)
+            );
+            gap: 20px;
+        }
+
+        .card {
+            background-color: aliceblue;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 3px 3px 8px #999999;
+            border: 2px solid rgb(102, 164, 227);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-7px);
+            box-shadow: 3px 5px 12px black;
+            border-color: rgb(10, 104, 138);
+        }
+
+        .card h3 {
+            color: rgb(10, 104, 138);
+            font-size: 22px;
+        }
+
+        /* =================================
+           HORARIOS
+        ================================= */
+
+        .horario {
+            background-color: aliceblue;
+            padding: 15px 20px;
+            border-left: 6px solid rgb(10, 104, 138);
+            margin: 15px 0;
+            border-radius: 10px;
+            box-shadow: 2px 2px 7px #cccccc;
+            transition: 0.3s;
+        }
+
+        .horario:hover {
+            transform: translateX(7px);
+            background-color: #dceeff;
+        }
+
+        .horario h3 {
+            color: rgb(10, 104, 138);
+        }
+
+        /* =================================
+           TABLA CALENDARIO
+        ================================= */
+
+        .tabla-contenedor {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 650px;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background-color: white;
+        }
+
+        th {
+            background-color: rgb(10, 104, 138);
+            color: aliceblue;
+        }
+
+        th, td {
+            border: 1px solid rgb(102, 164, 227);
+            padding: 12px;
+            text-align: center;
+        }
+
+        tr:nth-child(even) {
+            background-color: #e3f0fc;
+        }
+
+        tr:hover {
+            background-color: #c8e4ff;
+        }
+
+        /* =================================
+           CONSEJOS
+        ================================= */
+
+        section ul {
+            padding-left: 30px;
+        }
+
+        section li {
+            font-size: 17px;
+            margin: 12px 0;
+            line-height: 1.5;
+        }
+
+
+        @media(max-width: 600px) {
+
+            h1 {
+                font-size: 38px;
+            }
+
+            header h2 {
+                font-size: 20px;
+            }
+
+            .barra-menu {
+                gap: 8px;
+                padding: 12px 5px;
+            }
+
+            .opcion {
+                padding: 10px 12px;
+                font-size: 14px;
+            }
+
+            .menu-secciones {
+                gap: 8px;
+            }
+
+            .menu-secciones a {
+                padding: 9px 12px;
+                font-size: 13px;
+            }
+
+            section {
+                width: 94%;
+                padding: 18px;
+                margin: 15px auto;
+            }
+
+            section h2 {
+                font-size: 23px;
+            }
+
+            section p,
+            section li {
+                font-size: 15px;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- =================================
+         MENU ORIGINAL SMARTCODY
+    ================================== -->
+
+    <div class="barra-menu">
+
+        <a href="{{ url_for('perfil') }}" class="opcion">
+            Perfil🙍‍♂️
+        </a>
+
+        <a href="{{ url_for('inicio') }}" class="opcion">
+            Menu principal📖
+        </a>
+
+        <a href="{{ url_for('Sesion') }}" class="opcion">
+            Registrate aqui📋
+        </a>
+
+        <a href="{{ url_for('Deportivo') }}" class="opcion">
+            Acerca del deportivo🔍
+        </a>
+
+        <a href="{{ url_for('Blog') }}" class="opcion">
+            Tu Blog de Notas✏️
+        </a>
+
+        <a href="{{ url_for('Dietas') }}" class="opcion">
+            Consulta Dietas🥗
+        </a>
+
+        <a href="{{ url_for('antiD') }}" class="opcion">
+            Se mejor💊
+        </a>
+
+    </div>
+
+    <!-- =================================
+         ENCABEZADO NUTRISPORT
+    ================================== -->
+
+    <header>
+
+        <h1 class="degradado">🥗 VIVE+</h1>
+
+        <h2>Alimentación saludable para deportistas</h2>
+
+        <p>
+            Come saludable, mantente activo y disfruta tu deporte
+        </p>
+
+    </header>
+
+    <!-- =================================
+         MENU INTERNO
+    ================================== -->
+
+    <nav class="menu-secciones">
+
+        <a href="#inicio">Inicio</a>
+
+        <a href="#deportes">Deportes</a>
+
+        <a href="#horarios">Horarios</a>
+
+        <a href="#calendario">Calendario</a>
+
+        <a href="#consejos">Consejos</a>
+
+    </nav>
+
+    <!-- =================================
+         INICIO
+    ================================== -->
+
+    <section id="inicio">
+
+        <h2>Bienvenido a Vive+ 🎋Dietas🥗</h2>
+
+        <p>
+            La alimentación es importante para las personas que practican
+            deportes. Una buena variedad de alimentos ayuda a obtener energía,
+            mantener una buena hidratación y favorecer la recuperación.
+        </p>
+
+        <p>
+            Aquí encontrarás ejemplos de comidas y horarios para personas
+            que practican fútbol, básquetbol, voleibol y atletismo.
+        </p>
+
+    </section>
+
+    <!-- =================================
+         DEPORTES
+    ================================== -->
+
+    <section id="deportes">
+
+        <h2>🏆 Deportes y alimentación</h2>
+
+        <div class="deportes">
+
+            <div class="card">
+                <h3>⚽ Fútbol</h3>
+                <p>
+                    Alimentos variados que aportan energía, como arroz,
+                    frutas, verduras, huevo y pollo.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>🏀 Básquetbol</h3>
+                <p>
+                    Comidas equilibradas con cereales, frutas,
+                    lácteos, verduras y proteínas.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>🏐 Voleibol</h3>
+                <p>
+                    Alimentación variada con agua, frutas,
+                    verduras y alimentos energéticos.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>🏃 Atletismo</h3>
+                <p>
+                    Comidas completas con avena, arroz,
+                    legumbres, frutas y alimentos variados.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- =================================
+         HORARIOS
+    ================================== -->
+
+    <section id="horarios">
+
+        <h2>⏰ Horarios de alimentación</h2>
+
+        <div class="horario">
+            <h3>7:00 AM - Desayuno</h3>
+            <p>Avena con fruta, huevo y agua.</p>
+        </div>
+
+        <div class="horario">
+            <h3>10:00 AM - Colación</h3>
+            <p>Yogur natural y una fruta.</p>
+        </div>
+
+        <div class="horario">
+            <h3>2:00 PM - Comida</h3>
+            <p>Arroz, pollo, verduras y agua.</p>
+        </div>
+
+        <div class="horario">
+            <h3>5:00 PM - Merienda</h3>
+            <p>Pan integral, queso y fruta.</p>
+        </div>
+
+        <div class="horario">
+            <h3>8:00 PM - Cena</h3>
+            <p>Quesadillas, verduras y agua.</p>
+        </div>
+
+    </section>
+
+    <!-- =================================
+         CALENDARIO
+    ================================== -->
+
+    <section id="calendario">
+
+        <h2>📅 Calendario semanal de alimentación</h2>
+
+        <div class="tabla-contenedor">
+
+            <table>
+
+                <tr>
+                    <th>Día</th>
+                    <th>Desayuno</th>
+                    <th>Comida</th>
+                    <th>Cena</th>
+                    <th>Deporte</th>
+                </tr>
+
+                <tr>
+                    <td>Lunes</td>
+                    <td>Avena y fruta</td>
+                    <td>Pollo y arroz</td>
+                    <td>Quesadillas</td>
+                    <td>⚽ Fútbol</td>
+                </tr>
+
+                <tr>
+                    <td>Martes</td>
+                    <td>Huevo y pan</td>
+                    <td>Pescado y verduras</td>
+                    <td>Sándwich</td>
+                    <td>🏀 Básquetbol</td>
+                </tr>
+
+                <tr>
+                    <td>Miércoles</td>
+                    <td>Yogur y cereal</td>
+                    <td>Pollo y pasta</td>
+                    <td>Tostadas</td>
+                    <td>🏐 Voleibol</td>
+                </tr>
+
+                <tr>
+                    <td>Jueves</td>
+                    <td>Avena y plátano</td>
+                    <td>Arroz y frijoles</td>
+                    <td>Quesadillas</td>
+                    <td>🏃 Atletismo</td>
+                </tr>
+
+                <tr>
+                    <td>Viernes</td>
+                    <td>Huevo y fruta</td>
+                    <td>Pollo y ensalada</td>
+                    <td>Sándwich</td>
+                    <td>⚽ Fútbol</td>
+                </tr>
+
+                <tr>
+                    <td>Sábado</td>
+                    <td>Pan y yogur</td>
+                    <td>Pasta y verduras</td>
+                    <td>Tacos de pollo</td>
+                    <td>🏀 Básquetbol</td>
+                </tr>
+
+                <tr>
+                    <td>Domingo</td>
+                    <td>Fruta y avena</td>
+                    <td>Comida variada</td>
+                    <td>Ensalada y tostadas</td>
+                    <td>Descanso</td>
+                </tr>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <!-- =================================
+         CONSEJOS
+    ================================== -->
+
+    <section id="consejos">
+
+        <h2>💧 Consejos para deportistas</h2>
+
+        <ul>
+
+            <li>Tomar agua durante el día y al realizar actividad física.</li>
+
+            <li>No saltarse las comidas.</li>
+
+            <li>Consumir frutas y verduras variadas.</li>
+
+            <li>Descansar adecuadamente.</li>
+
+            <li>
+                Adaptar la alimentación a la actividad y necesidades personales.
+            </li>
+
+        </ul>
+
+    </section>
+
+</body>
+</html>

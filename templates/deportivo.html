@@ -1,0 +1,866 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Acerca del Deportivo - SmartCody</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: linear-gradient(rgb(49, 48, 48), rgb(43, 139, 248));
+            text-align: center;
+            font-family: fantasy;
+            margin: 0;
+            min-height: 100vh;
+        }
+
+        .barra-menu {
+            width: 100%;
+            background: rgb(10, 104, 138);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            padding: 15px;
+            box-shadow: 0 4px 8px black;
+            flex-wrap: wrap;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .opcion {
+            color: aliceblue;
+            background: rgb(10, 104, 138);
+            border-radius: 10px;
+            padding: 15px 20px;
+            text-decoration: none;
+            transition: 0.3s;
+            font-size: 15px;
+        }
+
+        .opcion:hover {
+            background-color: rgb(43, 139, 248);
+            transform: translateY(-5px);
+            border-color: aqua;
+        }
+
+        h1 {
+            font-size: clamp(35px, 5vw, 60px);
+            margin: 35px 10px 15px;
+        }
+
+        h2, h3 {
+            color: rgb(70, 175, 236);
+            font-family: fantasy;
+        }
+
+        .degradado {
+            background: linear-gradient(90deg, rgb(19, 58, 97), aqua);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .degradado2 {
+            background: linear-gradient(90deg, aqua, rgb(70, 175, 236));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .subtitulo {
+            color: aliceblue;
+            font-size: 24px;
+            margin: 10px 15px 30px;
+        }
+
+        .presentacion {
+            max-width: 1200px;
+            margin: 25px auto 45px;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .presentacion img {
+            width: 100%;
+            max-height: 350px;
+            object-fit: contain;
+            border-radius: 18px;
+            background: aliceblue;
+            padding: 15px;
+        }
+
+        .texto-presentacion {
+            background: aliceblue;
+            border-radius: 18px;
+            padding: 25px;
+            box-shadow: 0 5px 15px black;
+        }
+
+        p {
+            color: rgb(25, 35, 42);
+            font-size: 19px;
+            line-height: 1.7;
+            font-family: fantasy;
+        }
+
+        .seccion {
+            max-width: 1250px;
+            margin: 45px auto;
+            padding: 20px;
+        }
+
+        .titulo-seccion {
+            font-size: 35px;
+            margin-bottom: 10px;
+        }
+
+        .descripcion-seccion {
+            color: aliceblue;
+            font-size: 19px;
+            margin-bottom: 30px;
+        }
+
+        .rejilla {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-top: 25px;
+        }
+
+        .tarjeta {
+            display: flex;
+            align-items: center;
+            background: aliceblue;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 5px 14px rgba(0,0,0,0.6);
+            transition: 0.3s;
+            text-align: left;
+        }
+
+        .tarjeta:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 22px black;
+        }
+
+        .tarjeta img {
+            width: 40%;
+            height: 210px;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .contenido-tarjeta {
+            padding: 18px;
+            flex: 1;
+        }
+
+        .contenido-tarjeta h3 {
+            color: rgb(10, 104, 138);
+            font-size: 23px;
+            margin: 5px 0 10px;
+        }
+
+        .contenido-tarjeta p {
+            font-size: 17px;
+            margin: 0;
+        }
+
+        .tarjeta-deporte {
+            background: aliceblue;
+            padding: 22px;
+            border-radius: 15px;
+            box-shadow: 0 5px 12px black;
+            transition: 0.3s;
+            text-align: left;
+        }
+
+        .tarjeta-deporte:hover {
+            transform: translateY(-6px);
+            background: rgb(219, 246, 255);
+        }
+
+        .titulo-deporte {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: rgb(10, 104, 138);
+            font-size: 22px;
+            margin: 0 0 12px;
+        }
+
+        .icono {
+            font-size: 26px;
+        }
+
+        .tarjeta-deporte p {
+            font-size: 17px;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        .informacion {
+            max-width: 1050px;
+            background: aliceblue;
+            margin: 40px auto;
+            padding: 25px;
+            border-radius: 18px;
+            box-shadow: 0 5px 15px black;
+        }
+
+        .informacion h2 {
+            color: rgb(10, 104, 138);
+            font-size: 28px;
+        }
+
+        .contenedor-mapa {
+            width: 95%;
+            max-width: 1150px;
+            margin: 30px auto 60px;
+            padding: 15px;
+            background: aliceblue;
+            border-radius: 20px;
+            box-shadow: 0 5px 18px black;
+        }
+
+        .contenedor-mapa iframe {
+            width: 100%;
+            height: 500px;
+            border: 0;
+            border-radius: 12px;
+            display: block;
+        }
+
+        .direccion {
+            color: rgb(10, 70, 100);
+            font-size: 19px;
+            padding: 15px;
+        }
+
+        .boton-mapa {
+            display: inline-block;
+            background: rgb(10, 104, 138);
+            color: white;
+            padding: 13px 22px;
+            text-decoration: none;
+            border-radius: 10px;
+            margin: 10px;
+            transition: 0.3s;
+        }
+
+        .boton-mapa:hover {
+            background: rgb(43, 139, 248);
+            transform: scale(1.05);
+        }
+
+        @media (max-width: 750px) {
+
+            .presentacion {
+                grid-template-columns: 1fr;
+                margin: 15px auto;
+            }
+
+            .presentacion img {
+                max-height: 250px;
+            }
+
+            .titulo-seccion {
+                font-size: 28px;
+            }
+
+            .barra-menu {
+                position: relative;
+            }
+
+            .opcion {
+                padding: 12px;
+                font-size: 13px;
+            }
+
+            .contenedor-mapa iframe {
+                height: 380px;
+            }
+
+            .seccion {
+                padding: 12px;
+            }
+
+            .rejilla {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+        @media (max-width: 550px) {
+
+            .tarjeta {
+                flex-direction: column;
+            }
+
+            .tarjeta img {
+                width: 100%;
+                height: 190px;
+            }
+
+            .contenido-tarjeta {
+                text-align: center;
+            }
+
+            .tarjeta-deporte {
+                padding: 18px;
+            }
+
+            .titulo-deporte {
+                font-size: 20px;
+            }
+
+            .tarjeta-deporte p {
+                font-size: 16px;
+            }
+
+        }
+
+        @media (max-width: 450px) {
+
+            .contenedor-mapa iframe {
+                height: 320px;
+            }
+
+            .rejilla {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="barra-menu">
+
+        <a href="{{ url_for('inicio') }}" class="opcion">
+            Menu principal📖
+        </a>
+
+        <a href="{{ url_for('Sesion') }}" class="opcion">
+            Registrate aqui📋
+        </a>
+
+        <a href="{{ url_for('Deportivo') }}" class="opcion">
+            Acerca del deportivo🔍
+        </a>
+
+        <a href="{{ url_for('Blog') }}" class="opcion">
+            Tu Blog de Notas✏️
+        </a>
+
+        <a href="{{ url_for('Dietas') }}" class="opcion">
+            Consulta Dietas🥗
+        </a>
+
+        <a href="{{ url_for('antiD') }}" class="opcion">
+            Se mejor💊
+        </a>
+
+    </div>
+
+    <h1 class="degradado">Deportivo Tepalcates</h1>
+
+    <h2 class="subtitulo">
+        Un espacio para el deporte, la salud y la convivencia
+    </h2>
+
+    <section class="presentacion">
+
+        <img
+            src="{{ url_for('static', filename='imagenes/IMCUFIDECH.png') }}"
+            alt="Logo del IMCUFIDECH"
+        >
+
+        <div class="texto-presentacion">
+
+            <h2>Conoce el Deportivo Tepalcates</h2>
+
+            <p>
+                El Deportivo Tepalcates, ubicado en Chimalhuacán,
+                Estado de México, es un espacio público destinado
+                a promover la actividad física, el deporte y la
+                convivencia entre niños, jóvenes y adultos.
+            </p>
+
+            <p>
+                Este complejo cuenta con diferentes instalaciones
+                deportivas que permiten practicar disciplinas
+                individuales y de equipo, además de actividades
+                recreativas para la comunidad.
+            </p>
+
+            <p>
+                Su objetivo es fomentar hábitos saludables,
+                desarrollar habilidades físicas y ofrecer
+                alternativas positivas para aprovechar el
+                tiempo libre.
+            </p>
+
+        </div>
+
+    </section>
+
+    <section class="seccion">
+
+        <h2 class="titulo-seccion degradado2">
+            🏟️ Instalaciones del deportivo
+        </h2>
+
+        <p class="descripcion-seccion">
+            Conoce algunos de los espacios que forman parte
+            de este complejo deportivo.
+        </p>
+
+        <div class="rejilla">
+
+            <div class="tarjeta">
+
+                <img src="{{ url_for('static', filename='imagenes/campos.jpg') }}" alt="Campos de futbol">
+
+                <div class="contenido-tarjeta">
+                    <h3>Campos de fútbol</h3>
+                    <p>
+                        Cuenta con espacios para practicar fútbol
+                        en superficies sintéticas y de tierra,
+                        donde se pueden realizar entrenamientos,
+                        partidos y actividades deportivas.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="tarjeta">
+
+                <img src="{{ url_for('static', filename='imagenes/estadio.png') }}" alt="Estadio Tepalcates">
+
+                <div class="contenido-tarjeta">
+                    <h3>Estadio de fútbol</h3>
+                    <p>
+                        Espacio destinado a encuentros deportivos,
+                        entrenamientos y actividades relacionadas
+                        con el fútbol.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="tarjeta">
+
+                <img src="{{ url_for('static', filename='imagenes/canchasB.jpg') }}" alt="Canchas de basquetbol">
+
+                <div class="contenido-tarjeta">
+                    <h3>Canchas de básquetbol</h3>
+                    <p>
+                        Existen canchas al aire libre y espacios
+                        techados para practicar baloncesto,
+                        desarrollar coordinación y trabajar
+                        en equipo.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="tarjeta">
+
+                <img src="{{ url_for('static', filename='imagenes/Albercas.jpg') }}" alt="Alberca semiolimpica">
+
+                <div class="contenido-tarjeta">
+                    <h3>Alberca semiolímpica</h3>
+                    <p>
+                        Instalación destinada a la práctica
+                        de natación y actividades acuáticas
+                        para diferentes edades.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="tarjeta">
+
+                <img src="{{ url_for('static', filename='imagenes/pista_atletismo.jpg') }}" alt="Pista de atletismo">
+
+                <div class="contenido-tarjeta">
+                    <h3>Pista de atletismo</h3>
+                    <p>
+                        Espacio para correr, entrenar resistencia,
+                        mejorar la velocidad y realizar
+                        actividades de acondicionamiento físico.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="tarjeta">
+
+                <img src="{{ url_for('static', filename='imagenes/voleibol.jpg') }}" alt="Cancha de voleibol">
+
+                <div class="contenido-tarjeta">
+                    <h3>Cancha de voleibol</h3>
+                    <p>
+                        Espacio para practicar voleibol,
+                        mejorar la coordinación y desarrollar
+                        el trabajo en equipo.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="tarjeta">
+
+                <img src="{{ url_for('static', filename='imagenes/fronton.jpg') }}" alt="Instalaciones de fronton">
+
+                <div class="contenido-tarjeta">
+                    <h3>Área de frontón</h3>
+                    <p>
+                        Espacio destinado a la práctica de
+                        frontón, deporte que desarrolla
+                        reflejos, agilidad y coordinación.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="tarjeta">
+
+                <img src="{{ url_for('static', filename='imagenes/box.jpg') }}" alt="Área de box">
+
+                <div class="contenido-tarjeta">
+                    <h3>Área de box</h3>
+                    <p>
+                        Espacio para entrenar técnicas de
+                        boxeo, resistencia, fuerza y
+                        coordinación física.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="tarjeta">
+
+                <img src="{{ url_for('static', filename='imagenes/gimnasia.jpg') }}" alt="Área de gimnasia">
+
+                <div class="contenido-tarjeta">
+                    <h3>Área de gimnasia</h3>
+                    <p>
+                        Espacio para desarrollar flexibilidad,
+                        equilibrio, coordinación y habilidades
+                        corporales.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="tarjeta">
+
+                <img src="{{ url_for('static', filename='imagenes/halterofilia.jpg') }}" alt="Halterofilia">
+
+                <div class="contenido-tarjeta">
+                    <h3>Área de halterofilia</h3>
+                    <p>
+                        Disciplina enfocada en el levantamiento
+                        de pesas, el desarrollo de fuerza y
+                        la técnica deportiva.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="tarjeta">
+
+                <img src="{{ url_for('static', filename='imagenes/estadiotepalcates.jpg') }}" alt="Instalaciones del deportivo">
+
+                <div class="contenido-tarjeta">
+                    <h3>Espacios recreativos</h3>
+                    <p>
+                        El complejo también cuenta con espacios
+                        recreativos y áreas para actividades
+                        físicas al aire libre, incluyendo
+                        una pista de patinaje registrada
+                        en el inventario municipal.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="tarjeta">
+
+                <img src="{{ url_for('static', filename='imagenes/tocho.jpg') }}" alt="Tocho bandera">
+
+                <div class="contenido-tarjeta">
+                    <h3>Espacios para deportes de conjunto</h3>
+                    <p>
+                        Las áreas deportivas permiten realizar
+                        actividades de equipo, entrenamientos
+                        y encuentros recreativos.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="seccion">
+
+        <h2 class="titulo-seccion degradado2">
+            🥇 Deportes y disciplinas
+        </h2>
+
+        <p class="descripcion-seccion">
+            Algunas de las disciplinas deportivas que se
+            imparten o se practican en las instalaciones
+            del deportivo.
+        </p>
+
+        <div class="rejilla">
+
+            <div class="tarjeta-deporte">
+                <h3 class="titulo-deporte">
+                    <span class="icono">⚽</span>
+                    Fútbol
+                </h3>
+                <p>
+                    Desarrolla resistencia, velocidad,
+                    coordinación y trabajo en equipo.
+                </p>
+            </div>
+
+            <div class="tarjeta-deporte">
+                <h3 class="titulo-deporte">
+                    <span class="icono">🏀</span>
+                    Básquetbol
+                </h3>
+                <p>
+                    Mejora la agilidad, los reflejos,
+                    la coordinación y la condición física.
+                </p>
+            </div>
+
+            <div class="tarjeta-deporte">
+                <h3 class="titulo-deporte">
+                    <span class="icono">🏐</span>
+                    Voleibol
+                </h3>
+                <p>
+                    Fortalece la coordinación, los reflejos
+                    y la colaboración entre compañeros.
+                </p>
+            </div>
+
+            <div class="tarjeta-deporte">
+                <h3 class="titulo-deporte">
+                    <span class="icono">🏊</span>
+                    Natación
+                </h3>
+                <p>
+                    Trabaja la resistencia, la respiración
+                    y la fuerza muscular.
+                </p>
+            </div>
+
+            <div class="tarjeta-deporte">
+                <h3 class="titulo-deporte">
+                    <span class="icono">🏃</span>
+                    Atletismo
+                </h3>
+                <p>
+                    Mejora la velocidad, la resistencia
+                    y la capacidad cardiovascular.
+                </p>
+            </div>
+
+            <div class="tarjeta-deporte">
+                <h3 class="titulo-deporte">
+                    <span class="icono">🥊</span>
+                    Box
+                </h3>
+                <p>
+                    Desarrolla fuerza, disciplina,
+                    coordinación y resistencia.
+                </p>
+            </div>
+
+            <div class="tarjeta-deporte">
+                <h3 class="titulo-deporte">
+                    <span class="icono">🥋</span>
+                    Karate
+                </h3>
+                <p>
+                    Fomenta el autocontrol, la disciplina,
+                    la concentración y la coordinación.
+                </p>
+            </div>
+
+            <div class="tarjeta-deporte">
+                <h3 class="titulo-deporte">
+                    <span class="icono">🥋</span>
+                    Taekwondo
+                </h3>
+                <p>
+                    Mejora la flexibilidad, el equilibrio,
+                    la velocidad y la disciplina.
+                </p>
+            </div>
+
+            <div class="tarjeta-deporte">
+                <h3 class="titulo-deporte">
+                    <span class="icono">🥋</span>
+                    Wushu y Sanda
+                </h3>
+                <p>
+                    Desarrollan agilidad, coordinación,
+                    fuerza y técnicas de combate.
+                </p>
+            </div>
+
+            <div class="tarjeta-deporte">
+                <h3 class="titulo-deporte">
+                    <span class="icono">🏋️</span>
+                    Halterofilia
+                </h3>
+                <p>
+                    Trabaja la fuerza, la potencia,
+                    la técnica y el control corporal.
+                </p>
+            </div>
+
+            <div class="tarjeta-deporte">
+                <h3 class="titulo-deporte">
+                    <span class="icono">🤸</span>
+                    Gimnasia
+                </h3>
+                <p>
+                    Favorece el equilibrio, la flexibilidad
+                    y el desarrollo de habilidades motrices.
+                </p>
+            </div>
+
+            <div class="tarjeta-deporte">
+                <h3 class="titulo-deporte">
+                    <span class="icono">🏈</span>
+                    Tocho bandera
+                </h3>
+                <p>
+                    Promueve la velocidad, la estrategia,
+                    la coordinación y el trabajo en equipo.
+                </p>
+            </div>
+
+            <div class="tarjeta-deporte">
+                <h3 class="titulo-deporte">
+                    <span class="icono">🥊</span>
+                    Lima Lama y Kickboxing
+                </h3>
+                <p>
+                    Disciplinas de contacto que trabajan
+                    la técnica, la condición física
+                    y el autocontrol.
+                </p>
+            </div>
+
+            <div class="tarjeta-deporte">
+                <h3 class="titulo-deporte">
+                    <span class="icono">🎾</span>
+                    Frontón
+                </h3>
+                <p>
+                    Mejora la coordinación ojo-mano,
+                    la velocidad y los reflejos.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="informacion">
+
+        <h2><strong>⛹️‍♂️deporte como una alternativa positiva🚴</strong></h2>
+
+        <p>
+            Practicar algún deporte permite aprovechar el
+            tiempo libre de manera saludable, conocer nuevas
+            personas y desarrollar valores como el respeto,
+            la responsabilidad, la perseverancia y el trabajo
+            en equipo
+        </p>
+
+        <p>
+            El Deportivo Tepalcates representa una alternativa
+            para que niños, jóvenes y adultos puedan acercarse
+            a la actividad física y construir hábitos que
+            favorezcan su bienestar
+        </p>
+
+        <p>
+            Actívate, descubre tu disciplina favorita
+            y forma parte de una comunidad más saludable
+        </p>
+
+    </section>
+
+    <section class="seccion">
+
+        <h2 class="titulo-seccion degradado2">
+            📍 Ubicación del Deportivo Tepalcates
+        </h2>
+
+        <p class="descripcion-seccion">
+            Busca el deportivo aqui
+        </p>
+
+        <div class="contenedor-mapa">
+
+            <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3762.298788932821!2d-98.94083082478548!3d19.442680481839147!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d1e3f7b4138ef3%3A0xa071c8d60f5413cb!2sDeportivo%20Tepalcates!5e0!3m2!1sen!2smx!4v1795195973693!5m2!1sen!2smx"
+                title="Mapa de ubicación del Deportivo Tepalcates"
+                allowfullscreen
+                loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin">
+            </iframe>
+
+            <p class="direccion">
+                <strong>Deportivo Tepalcates</strong>
+                <br>
+                Nueva Tepalcates, Chimalhuacán,
+                Estado de México.
+            </p>
+
+            <a
+                href="https://www.google.com/maps/search/?api=1&query=Deportivo+Tepalcates+Chimalhuacan"
+                target="_blank"
+                class="boton-mapa">
+                ¿Como llegar?
+            </a>
+
+        </div>
+
+    </section>
+
+</body>
+</html>

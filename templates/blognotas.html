@@ -1,0 +1,324 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Blog de Notas SmartCody</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: fantasy;
+            background: linear-gradient(rgb(49, 48, 48), rgb(43, 139, 248));
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            text-align: center;
+        }
+
+        .barra-menu {
+            width: 100%;
+            background: rgb(10, 104, 138);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            padding: 15px;
+            box-shadow: 0 4px 8px black;
+            flex-wrap: wrap;
+            border-radius: 10px;
+        }
+
+        .opcion {
+            color: aliceblue;
+            background: rgb(10, 104, 138);
+            border-radius: 10px;
+            padding: 15px 20px;
+            text-decoration: none;
+            transition: 0.3s;
+            font-size: 15px;
+        }
+
+        .opcion:hover {
+            background-color: rgb(43, 139, 248);
+            transform: translateY(-7px);
+            border-color: aqua;
+        }
+
+        h1 {
+            text-align: center;
+            font-family: fantasy;
+            font-size: 35px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        .degradado {
+            background: linear-gradient(90deg, rgb(19, 58, 97), aqua);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .degradado2 {
+            background: linear-gradient(90deg, aqua, rgb(70, 175, 236));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .introduccion {
+            text-align: center;
+            color: aliceblue;
+            font-size: 17px;
+        }
+
+        .usuario {
+            color: aqua;
+            font-size: 19px;
+            margin-top: 15px;
+        }
+
+        .formulario {
+            max-width: 600px;
+            margin: 30px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 3px 3px 10px black;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            color: rgb(10, 104, 138);
+            font-weight: bold;
+            font-family: fantasy;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border: 1px solid rgb(102, 164, 227);
+            border-radius: 8px;
+            font-family: fantasy;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px 20px;
+            margin: 10px 0;
+            color: aliceblue;
+            background: rgb(10, 104, 138);
+            border: solid rgb(102, 164, 227);
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 3px 3px 3px black;
+            transition: 0.3s;
+            font-family: fantasy;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: rgb(43, 139, 248);
+            transform: translateY(-5px);
+            border-color: aqua;
+        }
+
+        .catalogo {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .tarjeta {
+            background: aliceblue;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 8px #222;
+            overflow-wrap: anywhere;
+        }
+
+        .tarjeta h3 {
+            color: rgb(10, 104, 138);
+        }
+
+        .fecha {
+            color: rgb(43, 139, 248);
+            font-weight: bold;
+        }
+
+        .texto-nota {
+            color: #222;
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+            font-size: 15px;
+            white-space: pre-wrap;
+        }
+
+        .eliminar {
+            background: rgb(138, 10, 10);
+            border-color: rgb(227, 102, 102);
+        }
+
+        .eliminar:hover {
+            background: rgb(200, 20, 20);
+            border-color: white;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            .formulario {
+                padding: 18px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- BARRA DE MENU -->
+
+    <div class="barra-menu">
+
+        <a href="{{ url_for('inicio') }}" class="opcion">
+            Menu principal📖
+        </a>
+
+        <a href="{{ url_for('perfil') }}" class="opcion">
+            Mi perfil🙍‍♂️
+        </a>
+
+        <a href="{{ url_for('Deportivo') }}" class="opcion">
+            Acerca del deportivo🔍
+        </a>
+
+        <a href="{{ url_for('Dietas') }}" class="opcion">
+            Consulta Dietas🥗
+        </a>
+
+        <a href="{{ url_for('antiD') }}" class="opcion">
+            Se mejor💊
+        </a>
+
+        <a href="{{ url_for('cerrar_sesion') }}" class="opcion">
+            Cerrar sesión🚪
+        </a>
+
+    </div>
+
+    <!-- TITULO -->
+
+    <h1 class="degradado">Mi Blog de Notas 📖✏️</h1>
+
+    <p class="introduccion">
+        Escribe tus pensamientos, actividades y recordatorios.
+        Consúltalos cuando quieras 😎👌
+    </p>
+
+    <p class="usuario">
+        Bienvenido, {{ current_user.nombre_completo }} 👋
+    </p>
+
+    <!-- FORMULARIO PARA AGREGAR NOTAS -->
+
+    <section class="formulario">
+
+        <h2 class="degradado2">Agregar una nueva nota</h2>
+
+        <form action="{{ url_for('agregar_nota') }}" method="POST">
+
+            <label for="fecha">Fecha:</label>
+
+            <input
+                type="date"
+                id="fecha"
+                name="fecha"
+                required
+            >
+
+            <label for="nota">Escribe tu nota:</label>
+
+            <textarea
+                id="nota"
+                name="nota"
+                rows="6"
+                placeholder="Escribe aquí tu nota..."
+                required
+            ></textarea>
+
+            <button type="submit">
+                Guardar nota 💾
+            </button>
+
+        </form>
+
+    </section>
+
+    <!-- NOTAS DEL USUARIO -->
+
+    <h2 class="degradado2">Mis notas registradas 📚</h2>
+
+    <section class="catalogo">
+
+        {% for nota in notas %}
+
+        <article class="tarjeta">
+
+            <h3>Nota #{{ nota[0] }}</h3>
+
+            <p class="fecha">
+                Fecha: {{ nota[1] }}
+            </p>
+
+            <p class="texto-nota">{{ nota[2] }}</p>
+
+            <form
+                action="{{ url_for('eliminar_nota', id=nota[0]) }}"
+                method="POST"
+                onsubmit="return confirm('¿Deseas eliminar esta nota?');"
+            >
+
+                <button type="submit" class="eliminar">
+                    Eliminar nota 🗑️
+                </button>
+
+            </form>
+
+        </article>
+
+        {% else %}
+
+        <p style="color: aliceblue; text-align: center;">
+            Todavía no tienes notas registradas. ¡Agrega tu primera nota! ✏️
+        </p>
+
+        {% endfor %}
+
+    </section>
+
+</body>
+</html>

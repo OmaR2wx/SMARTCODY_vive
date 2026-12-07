@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Registro - SmartCody</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding-bottom: 40px;
+            font-family: fantasy;
+            background: linear-gradient(135deg, #071b35, #168fc5);
+        }
+
+        /* BARRA DE MENU */
+
+        .barra-menu {
+            width: 100%;
+            background: rgb(10, 104, 138);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 10px;
+            box-shadow: 0 4px 8px black;
+            flex-wrap: wrap;
+        }
+
+        /* OPCIONES DEL MENU */
+
+        .opcion {
+            display: inline-block;
+            color: aliceblue;
+            background: rgb(10, 104, 138);
+            border-radius: 10px;
+            padding: 15px 20px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .opcion:hover {
+            background-color: rgb(43, 139, 248);
+            transform: translateY(-7px);
+            border-color: aqua;
+        }
+
+        /* TITULOS */
+
+        h1, h3 {
+            text-align: center;
+            font-size: 38px;
+        }
+
+        h1 {
+            margin-top: 35px;
+        }
+
+        h3 {
+            margin-top: 10px;
+        }
+
+        .degradado {
+            background: linear-gradient(90deg, rgb(19, 58, 97), aqua);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .degradado2 {
+            background: linear-gradient(90deg, aqua, rgb(70, 175, 236));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* FORMULARIO */
+
+        form {
+            background: #102d4b;
+            width: 450px;
+            max-width: 90%;
+            margin: 30px auto 0;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px #001426;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+            color: aliceblue;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border: 2px solid black;
+            border-radius: 10px;
+            box-shadow: 3px 3px 3px black;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: aqua;
+            box-shadow: 0 0 8px aqua;
+        }
+
+        /* BOTON GUARDAR */
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 20px;
+            background: #13aebb;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-family: fantasy;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: rgb(43, 139, 248);
+            transform: translateY(-7px);
+        }
+
+        /* TEXTO INFERIOR */
+
+        .rgt {
+            text-align: center;
+            margin-top: 30px;
+            margin-bottom: 20px;
+        }
+
+        .rgt p {
+            color: aliceblue;
+            font-size: 17px;
+            margin-bottom: 20px;
+        }
+
+        /* BOTON INICIAR SESION */
+
+        .registrarse {
+            display: inline-block;
+            color: aliceblue;
+            background: rgb(10, 104, 138);
+            padding: 15px 25px;
+            border-radius: 10px;
+            text-decoration: none;
+            transition: 0.3s;
+            margin-top: 5px;
+            margin-bottom: 25px;
+        }
+
+        .registrarse:hover {
+            background-color: rgb(43, 139, 248);
+            transform: translateY(-7px);
+            border-color: aqua;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 500px) {
+
+            h1, h3 {
+                font-size: 30px;
+            }
+
+            form {
+                padding: 20px;
+            }
+
+            .opcion {
+                padding: 12px 15px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+    <div class="barra-menu">
+
+        <a href="{{ url_for('inicio') }}" class="opcion">
+            Menu principal📖
+        </a>
+
+        <a href="{{ url_for('Sesion') }}" class="opcion">
+            Registrate aqui📋
+        </a>
+
+        <a href="{{ url_for('Deportivo') }}" class="opcion">
+            Acerca del deportivo🔍
+        </a>
+
+        <a href="{{ url_for('Blog') }}" class="opcion">
+            Tu Blog de Notas✏️
+        </a>
+
+        <a href="{{ url_for('Dietas') }}" class="opcion">
+            Consulta Dietas🥗
+        </a>
+
+        <a href="{{ url_for('antiD') }}" class="opcion">
+            Se mejor💊
+        </a>
+
+    </div>
+
+
+
+    <h1 class="degradado">
+        REGISTRO DE USUARIO
+    </h1>
+
+    <h3 class="degradado2">
+        SMARTCODY
+    </h3>
+
+
+
+    <form action="{{ url_for('guardar_datos') }}" method="POST">
+
+        <label>Nombre completo:</label>
+
+        <input
+            type="text"
+            name="nombre_completo"
+            placeholder="Ingresa tu nombre completo"
+            required
+        >
+
+        <label>Correo electrónico:</label>
+
+        <input
+            type="email"
+            name="correo"
+            placeholder="Ingresa tu correo"
+            required
+        >
+
+        <label>Teléfono:</label>
+
+        <input
+            type="tel"
+            name="telefono"
+            placeholder="Ingresa tu teléfono"
+            required
+        >
+
+        <label>Dirección:</label>
+
+        <input
+            type="text"
+            name="direccion"
+            placeholder="Ingresa tu dirección"
+            required
+        >
+
+        <label>Contraseña:</label>
+
+        <input
+            type="password"
+            name="contrasena"
+            placeholder="Crea una contraseña"
+            required
+        >
+
+        <button type="submit">
+            Guardar datos 📋
+        </button>
+
+    </form>
+
+
+
+    <div class="rgt">
+
+        <p>¿Ya tienes una cuenta?</p>
+
+        <a href="{{ url_for('login') }}" class="registrarse">
+            Inicia sesión aquí 🔐
+        </a>
+
+    </div>
+
+</body>
+
+</html>

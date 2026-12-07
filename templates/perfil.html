@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mi Perfil - SmartCody</title>
+
+    <style>
+
+        body {
+            background: linear-gradient(rgb(49, 48, 48), rgb(43, 139, 248));
+            font-family: fantasy;
+            margin: 0;
+            min-height: 100vh;
+            text-align: center;
+        }
+
+        .barra-menu {
+            width: 100%;
+            background: rgb(10, 104, 138);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 0;
+            box-shadow: 0 4px 8px black;
+            flex-wrap: wrap;
+        }
+
+        .opcion {
+            color: aliceblue;
+            background: rgb(10, 104, 138);
+            border-radius: 10px;
+            padding: 15px 20px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .opcion:hover {
+            background-color: rgb(43, 139, 248);
+            transform: translateY(-7px);
+            border-color: aqua;
+        }
+
+        .opcion h2 {
+            color: aliceblue;
+        }
+
+        .opcion p {
+            color: aliceblue;
+            font-size: 10px;
+        }
+
+        h1 {
+            font-family: fantasy;
+            color: rgb(102, 164, 227);
+            font-size: 50px;
+        }
+
+        .degradado {
+            background: linear-gradient(90deg,aqua, rgb(19, 58, 97));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .contenedor {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+            margin-top: 25px;
+        }
+
+        .perfil {
+            background: rgba(10, 104, 138, 0.85);
+            width: 400px;
+            max-width: 85%;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px black;
+            color: aliceblue;
+        }
+
+        .perfil h2 {
+            color: aqua;
+            font-size: 30px;
+        }
+
+        .dato {
+            background: rgba(43, 139, 248, 0.5);
+            padding: 12px;
+            margin: 15px 0;
+            border-radius: 10px;
+            text-align: left;
+            overflow-wrap: anywhere;
+        }
+
+        .dato strong {
+            color: aqua;
+        }
+
+        .boton {
+            display: inline-block;
+            background: rgb(43, 139, 248);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 10px;
+            text-decoration: none;
+            margin-top: 15px;
+            transition: 0.3s;
+        }
+
+        .boton:hover {
+            background: aqua;
+            color: black;
+            transform: translateY(-5px);
+        }
+
+        img {
+            width: 300px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="barra-menu">
+
+        <a href="{{ url_for('inicio') }}" class="opcion">
+            Menu principal📖
+        </a>
+
+        <a href="{{ url_for('Sesion') }}" class="opcion">
+            Registrate aqui📋
+        </a>
+
+        <a href="{{ url_for('Deportivo') }}" class="opcion">
+            Acerca del deportivo🔍
+        </a>
+
+        <a href="{{ url_for('Blog') }}" class="opcion">
+            Tu Blog de Notas✏️
+        </a>
+
+        <a href="{{ url_for('Dietas') }}" class="opcion">
+            Consulta Dietas🥗
+        </a>
+
+        <a href="{{ url_for('antiD') }}" class="opcion">
+            Se mejor💊
+        </a>
+
+    </div>
+
+    <h1><span class="degradado">MI PERFIL 👤</span></h1>
+
+    <div class="contenedor">
+
+        
+        <div class="perfil">
+
+            <h2>Mi perfil 👤</h2>
+
+            <div class="dato">
+                <strong>Nombre completo:</strong><br>
+                {{ current_user.nombre_completo }}
+            </div>
+
+            <div class="dato">
+                <strong>Correo electrónico:</strong><br>
+                {{ current_user.correo }}
+            </div>
+
+            <div class="dato">
+                <strong>Teléfono:</strong><br>
+                {{ current_user.telefono }}
+            </div>
+
+            <div class="dato">
+                <strong>Dirección:</strong><br>
+                {{ current_user.direccion }}
+            </div>
+
+            <br>
+
+            <a href="{{ url_for('cerrar_sesion') }}" class="boton">
+                Cerrar sesión 🚪
+            </a>
+
+        </div>
+
+
+    </div>
+
+</body>
+</html>

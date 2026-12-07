@@ -1,0 +1,202 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Iniciar Sesión - SmartCody</title>
+
+    <style>
+
+        body {
+            background: linear-gradient(rgb(49, 48, 48), rgb(43, 139, 248));
+            font-family: fantasy;
+            margin: 0;
+            min-height: 100vh;
+            text-align: center;
+        }
+
+        .barra-menu {
+            width: 100%;
+            background: rgb(10, 104, 138);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 0;
+            box-shadow: 0 4px 8px black;
+            flex-wrap: wrap;
+        }
+
+        .opcion {
+            color: aliceblue;
+            background: rgb(10, 104, 138);
+            border-radius: 10px;
+            padding: 15px 20px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .opcion:hover {
+            background-color: rgb(43, 139, 248);
+            transform: translateY(-7px);
+        }
+
+        h1 {
+            color: rgb(102, 164, 227);
+            font-size: 45px;
+        }
+
+        .degradado {
+            background: linear-gradient(90deg, rgb(19, 58, 97), aqua);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .contenedor {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 30px auto;
+        }
+
+        .formulario {
+            background: rgba(10, 104, 138, 0.9);
+            width: 350px;
+            max-width: 85%;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px black;
+            color: aliceblue;
+        }
+
+        .formulario h2 {
+            color: aqua;
+            font-size: 30px;
+        }
+
+        input {
+            width: 90%;
+            padding: 12px;
+            margin: 12px 0;
+            border: none;
+            border-radius: 10px;
+            outline: none;
+            font-family: fantasy;
+        }
+
+        button {
+            background: rgb(43, 139, 248);
+            color: white;
+            border: none;
+            padding: 13px 30px;
+            border-radius: 10px;
+            font-family: fantasy;
+            font-size: 17px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 15px;
+        }
+
+        button:hover {
+            background: aqua;
+            color: black;
+            transform: translateY(-5px);
+        }
+
+        .mensaje {
+            padding: 10px;
+            border-radius: 10px;
+            margin: 10px 0;
+        }
+
+        .error {
+            background: #9b2525;
+            color: white;
+        }
+
+        .success {
+            background: #176b38;
+            color: white;
+        }
+
+        a {
+            color: aqua;
+            text-decoration: none;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="barra-menu">
+
+        <a href="{{ url_for('inicio') }}" class="opcion">
+            Menu principal📖
+        </a>
+
+        <a href="{{ url_for('Sesion') }}" class="opcion">
+            Registrate aqui📋
+        </a>
+
+    </div>
+
+    <h1>
+        <span class="degradado">INICIAR SESIÓN 🔐</span>
+    </h1>
+
+    <div class="contenedor">
+
+        <div class="formulario">
+
+            <h2>Bienvenido a SmartCody</h2>
+
+            <p>Ingresa tus datos para acceder a tu cuenta.</p>
+
+            {% with mensajes = get_flashed_messages(with_categories=true) %}
+                {% for categoria, mensaje in mensajes %}
+                    <div class="mensaje {{ categoria }}">
+                        {{ mensaje }}
+                    </div>
+                {% endfor %}
+            {% endwith %}
+
+            <form action="{{ url_for('login') }}" method="POST">
+
+                <input
+                    type="email"
+                    name="correo"
+                    placeholder="Correo electrónico"
+                    required
+                >
+
+                <input
+                    type="password"
+                    name="contrasena"
+                    placeholder="Contraseña"
+                    required
+                >
+
+                <button type="submit">
+                    Iniciar sesión 🔓
+                </button>
+
+            </form>
+
+            <p>¿Todavía no tienes una cuenta?</p>
+
+            <a href="{{ url_for('Sesion') }}">
+                Regístrate aquí 📋
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

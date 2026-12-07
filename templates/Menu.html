@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu SmartCody</title>
+
+    <style>
+        body {
+            background: linear-gradient(rgb(49, 48, 48), rgb(43, 139, 248));
+            font-family: fantasy;
+            margin: 0;
+            min-height: 100vh;
+            text-align: center;
+        }
+
+
+        .barra-menu {
+            width: 100%;
+            background: rgb(10, 104, 138);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 0;
+            box-shadow: 0 4px 8px black;
+            flex-wrap: wrap;
+        }
+
+        
+        .opcion {
+            color: aliceblue;
+            background: rgb(10, 104, 138);
+            border-radius: 10px;
+            padding: 15px 20px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .opcion:hover {
+            background-color: rgb(43, 139, 248);
+            transform: translateY(-7px);
+            border-color: aqua;
+        }
+
+        .opcion h2 {
+            color: aliceblue;
+        }
+
+        .opcion p {
+            color: aliceblue;
+            font-size: 10px;
+        }
+
+        h1 {
+            font-family: fantasy;
+            color: rgb(102, 164, 227);
+            font-size: 50px;   
+        }
+
+        h4{
+            color: aqua;
+        }
+
+        .degradado {
+            background: linear-gradient(90deg, rgb(19, 58, 97), aqua);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .contenedor{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+            margin-top: 25px;
+        }
+
+        img{
+            width: 300px;
+        }
+
+        .frase-motivacional {
+            background: linear-gradient(90deg, rgb(10, 104, 138), rgb(43, 139, 248));
+            margin: 40px 5%;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px black;
+            transition: 0.3s;
+        }
+
+        .frase-motivacional:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px black;
+        }
+
+        .frase-motivacional h2 {
+            color: aliceblue;
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .frase-motivacional p {
+            color: aliceblue;
+            font-size: 23px;
+            line-height: 1.5;
+        }
+
+        .frase-motivacional h3 {
+            color: aqua;
+            font-size: 25px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="barra-menu">
+
+        <a href="{{ url_for('perfil') }}" class="opcion">
+            Perfil🙍‍♂️
+        </a>
+
+        <a href="{{ url_for('inicio') }}" class="opcion">
+            Menu principal📖
+        </a>
+
+        <a href="{{ url_for('Sesion') }}" class="opcion">
+            Registrate aqui📋
+        </a>
+
+        <a href="{{ url_for('Deportivo') }}" class="opcion">
+            Acerca del deportivo🔍
+        </a>
+
+        <a href="{{ url_for('Blog') }}" class="opcion">
+            Tu Blog de Notas✏️
+        </a>
+
+        <a href="{{ url_for('Dietas') }}" class="opcion">
+            Consulta Dietas🥗
+        </a>
+
+        <a href="{{ url_for('antiD') }}" class="opcion">
+             Se mejor💊
+        </a>
+
+    </div>  
+    
+        <h1 class="degradado">MENU VIVE +</h1
+
+    <div class="contenedor">
+        <img src="{{ url_for('static', filename='imagenes/Vive+LOGO.png') }}"
+             alt="logo">
+
+        <img src="{{ url_for('static', filename='imagenes/IMCUFIDECH.png') }}"
+            alt="Logo IMCUFIDECH">
+    </div> 
+
+    <div class="frase-motivacional">
+        <h2>ACTIVA TU CUERPO, TRANSFORMA TU VIDA Y VIVE +</h2>
+
+        <p>
+            Vive +, muévete + y disfruta +
+            Cada esfuerzo cuenta, cada paso te acerca a tus metas
+            Cada dia demuestra que eres capaz de todo lo que te propongas
+        </p>
+
+        <h3>EL CAMBIO COMIENZA CONTIGO Y CONTINUA CONTIGO💪</h3>
+
+        <h4><cursive>-Grettel Ali Cirigo Fernandez</cursive></h4>
+
+
+    </div>
+
+</body>
+</html>
