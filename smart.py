@@ -132,7 +132,7 @@ def inicio():
 @app.route("/Sesion")
 def Sesion():
 
-    return render_template("InicioSesion.html")
+    return render_template("inicioSesion.html")
 
 
 @app.route("/guardar_datos", methods=["POST"])
